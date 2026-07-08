@@ -145,7 +145,7 @@
 	},
 	"pnpm": {
 		"overrides": {
-			"ua-parser-js": "1.0.2",
+			"ua-parser-js": "1.0.33",
 			"jpeg-js": "0.4.4"
 		},
 		"onlyBuiltDependencies": [
