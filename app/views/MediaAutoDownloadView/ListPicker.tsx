@@ -1,39 +1,13 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useActionSheet } from '../../containers/ActionSheet';
 import * as List from '../../containers/List';
 import I18n from '../../i18n';
 import { useTheme } from '../../theme';
-import sharedStyles from '../Styles';
+import styles from '../ListPicker.styles';
 import { type MediaDownloadOption } from '../../lib/constants/mediaAutoDownload';
-
-const styles = StyleSheet.create({
-	leftTitleContainer: {
-		flex: 1,
-		justifyContent: 'center',
-		alignItems: 'flex-start'
-	},
-	leftTitle: {
-		...sharedStyles.textMedium,
-		fontSize: 16,
-		lineHeight: 24
-	},
-	rightContainer: {
-		flex: 1
-	},
-	rightTitle: {
-		...sharedStyles.textRegular,
-		fontSize: 16,
-		lineHeight: 24
-	},
-	rightTitleContainer: {
-		flex: 1,
-		justifyContent: 'center',
-		alignItems: 'flex-end'
-	}
-});
 
 type TOPTIONS = { label: string; value: MediaDownloadOption }[];
 
