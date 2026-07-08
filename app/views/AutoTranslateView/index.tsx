@@ -7,7 +7,8 @@ import * as List from '../../containers/List';
 import SafeAreaView from '../../containers/SafeAreaView';
 import { type ISubscription } from '../../definitions';
 import I18n from '../../i18n';
-import { events, logEvent } from '../../lib/methods/helpers/log';
+import log, { events, logEvent } from '../../lib/methods/helpers/log';
+import { showErrorAlert } from '../../lib/methods/helpers';
 import { getSupportedLanguagesAutoTranslate, saveAutoTranslate } from '../../lib/services/restApi';
 import { type ChatsStackParamList } from '../../stacks/types';
 import { useTheme } from '../../theme';
@@ -42,7 +43,7 @@ const AutoTranslateView = (): React.ReactElement => {
 				const languages = await getSupportedLanguagesAutoTranslate();
 				setLanguages(languages);
 			} catch (error) {
-				console.log(error);
+				log(error);
 			}
 		})();
 	}, []);
@@ -76,6 +77,8 @@ const AutoTranslateView = (): React.ReactElement => {
 		} catch (error) {
 			setEnableAutoTranslate(!enableAutoTranslate);
 			logEvent(events.AT_TOGGLE_TRANSLATE_F);
+			showErrorAlert(I18n.t('There_was_an_error_while_action', { action: I18n.t('saving_settings') }));
+			log(error);
 		}
 	};
 
@@ -90,6 +93,8 @@ const AutoTranslateView = (): React.ReactElement => {
 			setSelectedLanguage(selectedLanguage);
 		} catch (error) {
 			logEvent(events.AT_SET_LANG_F);
+			showErrorAlert(I18n.t('There_was_an_error_while_action', { action: I18n.t('saving_settings') }));
+			log(error);
 		}
 	};
 
