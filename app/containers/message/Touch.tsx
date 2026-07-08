@@ -1,7 +1,6 @@
 import React from 'react';
 import {
 	View,
-	StyleSheet,
 	type ViewStyle,
 	type StyleProp,
 	type AccessibilityActionEvent,
@@ -13,7 +12,7 @@ import {
 import { withKeyboardFocus } from 'react-native-external-keyboard';
 
 import { useTheme } from '../../theme';
-import { isIOS } from '../../lib/methods/helpers';
+import { isIOS, splitTouchableStyle } from '../../lib/methods/helpers';
 
 export interface ITouchProps extends TouchableWithoutFeedbackProps {
 	children: React.ReactNode;
@@ -52,36 +51,7 @@ const Touch = React.forwardRef<View, ITouchProps>(
 		ref
 	) => {
 		const { colors } = useTheme();
-		// The background color must be applied to the RectButton, not the View.
-		// If set on the View, the touch opacity animation won't work properly.
-		const flattenedStyle = StyleSheet.flatten(style) || {};
-		const {
-			borderRadius,
-			backgroundColor,
-			marginBottom,
-			margin,
-			marginLeft,
-			marginVertical,
-			marginHorizontal,
-			marginEnd,
-			marginRight,
-			marginStart,
-			marginTop,
-			...viewStyle
-		} = flattenedStyle;
-		// The margin should be applied to the parent component.
-		// If set on the View, it will create an internal margin inside the RectButton.
-		const marginStyles = {
-			margin,
-			marginBottom,
-			marginLeft,
-			marginVertical,
-			marginHorizontal,
-			marginEnd,
-			marginRight,
-			marginStart,
-			marginTop
-		};
+		const { marginStyles, backgroundColor, borderRadius, viewStyle } = splitTouchableStyle(style);
 		const touchableProps = isIOS ? {} : { underlayColor: android_rippleColor ?? colors.surfaceNeutral, activeOpacity: 1 };
 
 		return (

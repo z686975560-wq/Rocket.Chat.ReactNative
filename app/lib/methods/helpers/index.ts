@@ -19,3 +19,4 @@ export * from './emitter';
 export * from './parseJson';
 export * from './fileDownload';
 export * from './announceSearchResultsForAccessibility';
+export * from './touchableStyle';
