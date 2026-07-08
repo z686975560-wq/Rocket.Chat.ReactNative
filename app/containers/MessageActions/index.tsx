@@ -267,8 +267,9 @@ const MessageActions = React.memo(
 					const permalink = await getPermalink(message);
 					Clipboard.setString(permalink ?? '');
 					EventEmitter.emit(LISTENER, { message: I18n.t('Permalink_copied_to_clipboard') });
-				} catch {
+				} catch (e) {
 					logEvent(events.ROOM_MSG_ACTION_PERMALINK_F);
+					log(e);
 				}
 			};
 
@@ -285,8 +286,9 @@ const MessageActions = React.memo(
 					if (permalink) {
 						Share.share({ message: permalink });
 					}
-				} catch {
+				} catch (e) {
 					logEvent(events.ROOM_MSG_ACTION_SHARE_F);
+					log(e);
 				}
 			};
 

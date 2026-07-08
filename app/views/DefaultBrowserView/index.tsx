@@ -8,7 +8,7 @@ import { DEFAULT_BROWSER_KEY } from '../../lib/methods/helpers/openLink';
 import { isIOS } from '../../lib/methods/helpers';
 import SafeAreaView from '../../containers/SafeAreaView';
 import UserPreferences from '../../lib/methods/userPreferences';
-import { events, logEvent } from '../../lib/methods/helpers/log';
+import log, { events, logEvent } from '../../lib/methods/helpers/log';
 
 export type TValue = 'inApp' | 'systemDefault:' | 'googlechrome:' | 'firefox:' | 'brave:';
 
@@ -77,8 +77,9 @@ const DefaultBrowserView = () => {
 			const browser = newBrowser || 'systemDefault:';
 			UserPreferences.setString(DEFAULT_BROWSER_KEY, browser);
 			setBrowser(browser);
-		} catch {
+		} catch (e) {
 			logEvent(events.DB_CHANGE_DEFAULT_BROWSER_F);
+			log(e);
 		}
 	}, []);
 	return (

@@ -79,6 +79,7 @@ const LanguageView = () => {
 					});
 				} catch (e) {
 					logEvent(events.LANG_SET_LANGUAGE_F);
+					log(e);
 				}
 			});
 		} catch (e) {

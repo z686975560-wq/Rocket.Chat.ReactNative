@@ -1,5 +1,5 @@
 import { type ISubscription } from '../../definitions';
-import { events, logEvent } from './helpers/log';
+import log, { events, logEvent } from './helpers/log';
 import { store } from '../store/auxStore';
 import Navigation from '../navigation/appNavigation';
 import sdk from '../services/sdk';
@@ -23,8 +23,9 @@ async function jitsiURL({ room }: { room: ISubscription }) {
 		try {
 			const accessToken = await sdk.methodCallWrapper('jitsi:generateAccessToken', room?.rid);
 			queryString = `?jwt=${accessToken}`;
-		} catch {
+		} catch (e) {
 			logEvent(events.RA_JITSI_F);
+			log(e);
 		}
 	}
 

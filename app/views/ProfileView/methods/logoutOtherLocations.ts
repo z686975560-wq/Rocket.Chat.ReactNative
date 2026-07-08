@@ -2,7 +2,7 @@ import I18n from '../../../i18n';
 import { LISTENER } from '../../../containers/Toast';
 import EventEmitter from '../../../lib/methods/helpers/events';
 import { showConfirmationAlert } from '../../../lib/methods/helpers';
-import { events, logEvent } from '../../../lib/methods/helpers/log';
+import log, { events, logEvent } from '../../../lib/methods/helpers/log';
 import { logoutOtherLocations as logoutOtherLocationsService } from '../../../lib/services/restApi';
 
 const logoutOtherLocations = () => {
@@ -14,9 +14,10 @@ const logoutOtherLocations = () => {
 			try {
 				await logoutOtherLocationsService();
 				EventEmitter.emit(LISTENER, { message: I18n.t('Logged_out_of_other_clients_successfully') });
-			} catch {
+			} catch (e) {
 				logEvent(events.PL_OTHER_LOCATIONS_F);
 				EventEmitter.emit(LISTENER, { message: I18n.t('Logout_failed') });
+				log(e);
 			}
 		}
 	});
